@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Semáforo TRAB</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('Imagens/fundoooo.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+    }
+    .semaforo {
+      width: 160px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.89);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgb(0, 0, 0);
+    }
+    .luz {
+      width: 100px;
+      height: 100px;
+      margin: 10px auto;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      opacity: 0.13;
+      transform: scale(0.95);
+    }
+    .luz.on {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .controlos {
+      margin-left: 24px;
+    }
+    .classe {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (max-width: 576px) {
+      .classe { flex-direction: column; }
+      .controlos { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="classe">
+    <div class="semaforo text-center">
+      <div id="red" class="luz" style="background-image: url('Imagens/Vermelhao.svg')" aria-label="vermelho"></div>
+      <div id="yellow" class="luz" style="background-image: url('Imagens/amarelo.svg')" aria-label="amarelo"></div>
+      <div id="green" class="luz" style="background-image: url('Imagens/Verde.svg')" aria-label="verde"></div>
+    </div>
+
+    <div class="controlos">
+      <div class="btn-group-vertical">
+        <button id="btnRed" class="btn btn-danger">Vermelho</button>
+        <button id="btnYellow" class="btn btn-warning">Amarelo</button>
+        <button id="btnGreen" class="btn btn-success">Verde</button>
+        <button id="btnOff" class="btn btn-secondary">Desligar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    const red = document.getElementById('red');
+    const yellow = document.getElementById('yellow');
+    const green = document.getElementById('green');
+
+    const btnRed = document.getElementById('btnRed');
+    const btnYellow = document.getElementById('btnYellow');
+    const btnGreen = document.getElementById('btnGreen');
+    const btnOff = document.getElementById('btnOff');
+
+    function turnOff() {
+      red.classList.remove('on');
+      yellow.classList.remove('on');
+      green.classList.remove('on');
+    }
+
+    function turnRed() { turnOff(); red.classList.add('on'); }
+    function turnYellow() { turnOff(); yellow.classList.add('on'); }
+    function turnGreen() { turnOff(); green.classList.add('on'); }
+
+    turnOff();
+
+    btnRed.addEventListener('click', turnRed);
+    btnYellow.addEventListener('click', turnYellow);
+    btnGreen.addEventListener('click', turnGreen);
+    btnOff.addEventListener('click', turnOff);
+  </script>
+</body>
+</html>
